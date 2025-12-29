@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>スポーツ適性 総合分析アプリ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{font-family:sans-serif;background:#eef3f8;margin:0;padding:10px;}
+h1{text-align:center;}
+.card{background:#fff;border-radius:12px;padding:15px;margin:15px auto;max-width:650px;}
+table{width:100%;}
+td{padding:8px;}
+select{width:100%;padding:6px;font-size:16px;}
+button{width:100%;padding:12px;font-size:18px;background:#4CAF50;color:#fff;border:none;border-radius:8px;}
+.result{line-height:1.8;font-size:16px;}
+.badge{display:inline-block;background:#4CAF50;color:white;padding:5px 10px;border-radius:20px;}
+</style>
+</head>
+<body>
+
+<h1>📊 スポーツ適性 総合分析</h1>
+
+<div class="card">
+<h2>① スポーツテスト点数</h2>
+<table>
+<tr><td>握力</td><td><select></select></td></tr>
+<tr><td>上体起こし</td><td><select></select></td></tr>
+<tr><td>長座体前屈</td><td><select></select></td></tr>
+<tr><td>反復横跳び</td><td><select></select></td></tr>
+<tr><td>20mシャトルラン</td><td><select></select></td></tr>
+<tr><td>50m走</td><td><select></select></td></tr>
+<tr><td>立ち幅跳び</td><td><select></select></td></tr>
+<tr><td>ソフトボール投げ</td><td><select></select></td></tr>
+</table>
+</div>
+
+<div class="card">
+<button onclick="analyze()">② 総合分析する</button>
+</div>
+
+<div class="card result" id="result">ここに分析結果が表示されます。</div>
+
+<script>
+const names=["握力","上体起こし","長座体前屈","反復横跳び","20mシャトルラン","50m走","立ち幅跳び","ソフトボール投げ"];
+
+const dataMap={
+"握力":["パワー型","野球・柔道","力強さを活かせるため"],
+"ソフトボール投げ":["パワー型","野球・ハンドボール","投げる力に優れているため"],
+"50m走":["スピード型","陸上短距離・サッカー","瞬間的な加速力が高いため"],
+"反復横跳び":["スピード型","バスケ・テニス","素早い方向転換が得意なため"],
+"20mシャトルラン":["持久力型","サッカー・持久走","長時間動き続けられるため"],
+"立ち幅跳び":["瞬発力型","バレー・バスケ","一気に力を出す能力が高いため"],
+"上体起こし":["柔軟・体幹型","体操・ダンス","体幹が安定しているため"],
+"長座体前屈":["柔軟・体幹型","新体操・ヨガ","柔軟性が高いため"]
+};
+
+// プルダウン
+document.querySelectorAll("select").forEach(s=>{
+for(let i=1;i<=10;i++)s.innerHTML+=`<option>${i}</option>`;
+});
+
+function analyze(){
+let arr=[];
+document.querySelectorAll("select").forEach((s,i)=>{
+arr.push({name:names[i],score:+s.value});
+});
+arr.sort((a,b)=>b.score-a.score);
+
+let t1=arr[0], t2=arr[1];
+let type=dataMap[t1.name][0];
+
+document.getElementById("result").innerHTML=`
+<h2>③ 分析結果</h2>
+<strong>体力タイプ：</strong>
+<span class="badge">${type}</span><br><br>
+
+<strong>得意分野：</strong><br>
+・${t1.name}（${t1.score}点）<br>
+・${t2.name}（${t2.score}点）<br><br>
+
+<strong>おすすめスポーツ：</strong><br>
+${dataMap[t1.name][1]}<br><br>
+
+<strong>おすすめ理由（考察）：</strong><br>
+スポーツテストの結果から、${t1.name}と${t2.name}の成績が高かった。
+これは${dataMap[t1.name][2]}ことを示しており、
+${type}の特徴を持っていると考えられる。<br><br>
+
+<strong>今後の取り組み：</strong><br>
+この強みをさらに伸ばすため、基礎体力の向上とともに、
+実際の競技練習に積極的に取り組んでいきたい。
+`;
+}
+</script>
+
+</body>
+</html>
